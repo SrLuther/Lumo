@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "outDir": "./out",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@core/*": ["src/core/*"],
+      "@providers/*": ["src/providers/*"],
+      "@orchestrator/*": ["src/orchestrator/*"],
+      "@workers/*": ["src/workers/*"],
+      "@guardian/*": ["src/guardian/*"],
+      "@memory/*": ["src/memory/*"],
+      "@studio/*": ["src/studio/*"],
+      "@changelog/*": ["src/changelog/*"],
+      "@release/*": ["src/release/*"],
+      "@shared/*": ["src/shared/*"]
+    },
+    "types": ["node", "vscode"],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "out", "dist", "src/studio/webview/**/*", "scripts/**/*", "tests/**/*"]
+}

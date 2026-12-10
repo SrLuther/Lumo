@@ -1,0 +1,133 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: compile",
+      "type": "npm",
+      "script": "compile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$tsc",
+      "detail": "Compile TypeScript for extension"
+    },
+    {
+      "label": "npm: compile:webview",
+      "type": "npm",
+      "script": "compile:webview",
+      "group": "build",
+      "problemMatcher": "$tsc",
+      "detail": "Compile TypeScript for webview"
+    },
+    {
+      "label": "npm: compile:all",
+      "type": "npm",
+      "script": "compile",
+      "dependsOn": ["npm: compile:webview"],
+      "group": "build",
+      "problemMatcher": "$tsc",
+      "detail": "Compile both extension and webview"
+    },
+    {
+      "label": "npm: watch",
+      "type": "npm",
+      "script": "watch",
+      "isBackground": true,
+      "problemMatcher": "$tsc-watch",
+      "detail": "Watch TypeScript compilation"
+    },
+    {
+      "label": "npm: watch:webview",
+      "type": "npm",
+      "script": "watch:webview",
+      "isBackground": true,
+      "problemMatcher": "$tsc-watch",
+      "detail": "Watch webview TypeScript compilation"
+    },
+    {
+      "label": "npm: lint",
+      "type": "npm",
+      "script": "lint",
+      "group": "test",
+      "problemMatcher": "$eslint-stylish",
+      "detail": "Run ESLint"
+    },
+    {
+      "label": "npm: lint:fix",
+      "type": "npm",
+      "script": "lint:fix",
+      "problemMatcher": "$eslint-stylish",
+      "detail": "Run ESLint with auto-fix"
+    },
+    {
+      "label": "npm: format",
+      "type": "npm",
+      "script": "format",
+      "problemMatcher": [],
+      "detail": "Format code with Prettier"
+    },
+    {
+      "label": "npm: test",
+      "type": "npm",
+      "script": "test",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "Run unit tests with Vitest"
+    },
+    {
+      "label": "npm: test:coverage",
+      "type": "npm",
+      "script": "test:coverage",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "Run tests with coverage"
+    },
+    {
+      "label": "npm: test:integration",
+      "type": "npm",
+      "script": "test:integration",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "Run integration tests"
+    },
+    {
+      "label": "npm: test:e2e",
+      "type": "npm",
+      "script": "test:e2e",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "Run E2E tests"
+    },
+    {
+      "label": "npm: package",
+      "type": "npm",
+      "script": "package",
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Package VSIX"
+    },
+    {
+      "label": "npm: release",
+      "type": "npm",
+      "script": "release",
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Run official release process"
+    },
+    {
+      "label": "npm: provisional-changelog",
+      "type": "npm",
+      "script": "provisional-changelog",
+      "problemMatcher": [],
+      "detail": "Record provisional changelog entry"
+    },
+    {
+      "label": "npm: install-hooks",
+      "type": "npm",
+      "script": "install-hooks",
+      "problemMatcher": [],
+      "detail": "Install Git hooks"
+    }
+  ]
+}

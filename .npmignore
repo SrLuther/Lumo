@@ -1,0 +1,29 @@
+# Source files
+src/
+scripts/
+tests/
+docs/
+.vscode/
+.github/
+
+# Config files (keep only what's needed for extension)
+tsconfig.json
+tsconfig.webview.json
+vitest.config.ts
+eslint.config.js
+.prettierrc
+.gitignore
+
+# Build tooling
+*.md
+!README.md
+!CHANGELOG.md
+!LICENSE
+
+# Development only
+.husky/
+.git/
+*.log
+coverage/
+.nyc_output/
+*.tsbuildinfo

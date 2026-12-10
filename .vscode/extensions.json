@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "usernamehw.errorlens",
+    "streetsidesoftware.code-spell-checker",
+    "ms-vscode.vscode-typescript-next",
+    "vitest.explorer",
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+    "alefragnani.bookmarks",
+    "gruntfuggly.todo-tree"
+  ],
+  "unwantedRecommendations": [
+    "editorconfig.editorconfig"
+  ]
+}

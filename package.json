@@ -1,0 +1,204 @@
+{
+  "name": "lumo-orchestrator",
+  "displayName": "Lumo Orchestrator",
+  "description": "Plataforma de desenvolvimento de software assistido por inteligência artificial com arquitetura multiagente.",
+  "version": "0.0.0",
+  "publisher": "SrLuther",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Lumo Orchestrator",
+      "properties": {
+        "lumo.providers.nvidia.apiKey": {
+          "type": "string",
+          "description": "Chave de API da NVIDIA (armazenada no SecretStorage)",
+          "default": "",
+          "scope": "machine"
+        },
+        "lumo.autonomyLevel": {
+          "type": "string",
+          "enum": ["consultive", "supervised", "autonomous"],
+          "default": "supervised",
+          "description": "Nível de autonomia padrão dos agentes"
+        },
+        "lumo.maxConcurrentAgents": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Número máximo de agentes executores simultâneos"
+        },
+        "lumo.changelog.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Habilitar registro automático de alterações"
+        },
+        "lumo.guardian.strictMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Modo estrito do Guardian (bloqueia operações sem aprovação)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "lumo.chat",
+        "title": "Lumo: Abrir Chat",
+        "category": "Lumo"
+      },
+      {
+        "command": "lumo.release",
+        "title": "Lumo: Gerar Release Oficial",
+        "category": "Lumo"
+      },
+      {
+        "command": "lumo.models",
+        "title": "Lumo: Gerenciar Modelos",
+        "category": "Lumo"
+      },
+      {
+        "command": "lumo.changelog",
+        "title": "Lumo: Visualizar Changelog",
+        "category": "Lumo"
+      },
+      {
+        "command": "lumo.settings",
+        "title": "Lumo: Configurações",
+        "category": "Lumo"
+      }
+    ],
+    "views": {
+      "lumo": [
+        {
+          "id": "lumo.chat",
+          "name": "Chat",
+          "icon": "resources/icons/chat.svg"
+        },
+        {
+          "id": "lumo.agents",
+          "name": "Agentes",
+          "icon": "resources/icons/agents.svg"
+        },
+        {
+          "id": "lumo.tasks",
+          "name": "Tarefas",
+          "icon": "resources/icons/tasks.svg"
+        },
+        {
+          "id": "lumo.models",
+          "name": "Modelos",
+          "icon": "resources/icons/models.svg"
+        },
+        {
+          "id": "lumo.changelog",
+          "name": "Changelog",
+          "icon": "resources/icons/changelog.svg"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lumo",
+          "title": "Lumo Orchestrator",
+          "icon": "resources/icons/lumo.svg"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "lumo.chat",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "!inputFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "compile:webview": "tsc -p tsconfig.webview.json",
+    "watch": "tsc -p . -w",
+    "watch:webview": "tsc -p tsconfig.webview.json -w",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"src/**/*.tsx\" \"*.json\" \"*.md\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "vitest run -c vitest.e2e.config.ts",
+    "package": "vsce package --no-dependencies",
+    "package:prod": "npm run compile && npm run compile:webview && vsce package",
+    "release": "tsx scripts/release.ts",
+    "verify-release": "tsx scripts/verify-release.ts",
+    "provisional-changelog": "tsx scripts/provisional-changelog.ts",
+    "install-hooks": "tsx scripts/install-git-hooks.ts",
+    "generate-adrs": "tsx scripts/generate-adrs.ts",
+    "prepare": "npm run compile && npm run compile:webview",
+    "vscode:prepublish": "npm run package:prod"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.24.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "eslint": "^8.55.0",
+    "eslint-plugin-import": "^2.29.0",
+    "prettier": "^3.1.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.6.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "vitest": "^1.0.0",
+    "happy-dom": "^12.0.0",
+    "msw": "^2.0.0",
+    "@testing-library/react": "^14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0"
+  },
+  "dependencies": {
+    "vscode": "^1.85.0",
+    "zod": "^3.22.0",
+    "uuid": "^9.0.0",
+    "sha.js": "^2.4.11",
+    "better-sqlite3": "^9.4.0",
+    "yaml": "^2.3.0",
+    "jsonc-parser": "^3.2.0",
+    "semver": "^7.5.0",
+    "commander": "^11.1.0",
+    "chalk": "^5.3.0",
+    "ora": "^7.0.1",
+    "fast-glob": "^3.3.0",
+    "ignore": "^5.3.0",
+    "diff": "^5.1.0",
+    "marked": "^11.0.0",
+    "dompurify": "^3.0.0",
+    "eventemitter3": "^5.0.0",
+    "p-limit": "^5.0.0",
+    "retry": "^0.13.0",
+    "js-yaml": "^4.1.0",
+    "proper-lockfile": "^4.1.2",
+    "simple-git": "^3.22.0"
+  },
+  "optionalDependencies": {
+    "@img/sharp-libvips-darwin-arm64": "^1.0.0",
+    "@img/sharp-libvips-darwin-x64": "^1.0.0",
+    "@img/sharp-libvips-linux-arm64": "^1.0.0",
+    "@img/sharp-libvips-linux-x64": "^1.0.0",
+    "@img/sharp-libvips-win32-x64": "^1.0.0"
+  }
+}

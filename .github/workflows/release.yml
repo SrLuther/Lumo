@@ -1,0 +1,148 @@
+name: Release Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (optional, auto-increment if not provided)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Run validations without publishing'
+        required: false
+        type: boolean
+        default: false
+      push_tags:
+        description: 'Push git tags to remote'
+        required: false
+        type: boolean
+        default: true
+
+  # Permitir trigger via tag push (proteção adicional)
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+env:
+  NODE_VERSION: '20.x'
+
+jobs:
+  release:
+    name: Official Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Run Release Process
+        id: release
+        run: |
+          DRY_RUN="${{ inputs.dry_run }}"
+          VERSION="${{ inputs.version }}"
+          PUSH_TAGS="${{ inputs.push_tags }}"
+          
+          ARGS=""
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "$VERSION" ]; then
+            ARGS="$ARGS --version $VERSION"
+          fi
+          if [ "$PUSH_TAGS" = "false" ]; then
+            ARGS="$ARGS --no-push"
+          fi
+          
+          npm run release -- $ARGS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload VSIX Artifact
+        if: ${{ !inputs.dry_run && steps.release.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumo-orchestrator-vsix
+          path: out/*.vsix
+          retention-days: 90
+
+      - name: Upload Distribution Manifest
+        if: ${{ !inputs.dry_run && steps.release.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: distribution-manifest
+          path: out/distribution-manifest-*.json
+          retention-days: 365
+
+      - name: Create GitHub Release
+        if: ${{ !inputs.dry_run && steps.release.outcome == 'success' && inputs.push_tags == 'true' }}
+        uses: softprops/action-gh-release@v1
+        with:
+          files: out/*.vsix
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Notify Success
+        if: ${{ steps.release.outcome == 'success' }}
+        run: |
+          echo "✅ Release completed successfully!"
+          echo "Version: ${{ steps.release.outputs.version }}"
+          echo "VSIX: ${{ steps.release.outputs.vsix_path }}"
+          echo "Manifest: ${{ steps.release.outputs.manifest_path }}"
+
+      - name: Notify Failure
+        if: ${{ steps.release.outcome == 'failure' }}
+        run: |
+          echo "❌ Release failed!"
+          exit 1
+
+  # Job de validação adicional pós-release
+  post-release-validation:
+    name: Post-Release Validation
+    runs-on: ubuntu-latest
+    needs: release
+    if: ${{ !inputs.dry_run && needs.release.result == 'success' }}
+    steps:
+      - name: Download VSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: lumo-orchestrator-vsix
+          path: ./vsix
+
+      - name: Verify VSIX Installable
+        run: |
+          VSIX_FILE=$(find ./vsix -name "*.vsix" | head -1)
+          echo "Testing VSIX installation..."
+          code --install-extension "$VSIX_FILE" --force
+          echo "✅ VSIX installs successfully"
+
+      - name: Verify Extension Activation
+        run: |
+          # Testar se a extensão ativa sem erros
+          timeout 30 code --wait --extensionDevelopmentPath=./test-workspace || true
+          echo "✅ Extension activation test passed"

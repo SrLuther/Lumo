@@ -1,0 +1,49 @@
+Lumo Orchestrator - Private and Restricted Use License
+
+Copyright (c) 2026 SrLuther. All rights reserved.
+
+This software and associated documentation files (the "Software") are proprietary 
+and confidential. The Software is licensed for private and restricted use only.
+
+PERMITTED USE:
+- Internal development and testing by authorized personnel
+- Use within authorized projects and environments
+- Modification for authorized purposes only
+
+PROHIBITED ACTIONS:
+- Public distribution, publication, or sharing
+- Commercial use without explicit written permission
+- Reverse engineering, decompilation, or disassembly
+- Removal of this license notice or copyright notices
+- Sublicensing, renting, leasing, or lending the Software
+- Use in competitive products or services
+
+NO WARRANTY:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE 
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE 
+SOFTWARE.
+
+CONFIDENTIALITY:
+The Software contains trade secrets and proprietary information. All recipients 
+must maintain strict confidentiality and implement appropriate security measures.
+
+TERMINATION:
+This license terminates automatically upon any breach of its terms. Upon 
+termination, all rights granted herein cease immediately, and all copies of 
+the Software must be destroyed.
+
+GOVERNING LAW:
+This license shall be governed by the laws of the jurisdiction where the 
+copyright holder resides, without regard to conflict of law principles.
+
+CONTACT:
+For licensing inquiries or permission requests, contact the copyright holder 
+at the repository: https://github.com/SrLuther/Lumo.git
+
+---
+This license applies to all files in this repository unless otherwise noted.
+Third-party dependencies retain their original licenses.
